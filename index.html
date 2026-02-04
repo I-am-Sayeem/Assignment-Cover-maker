@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Cover Page Generator</title>
+    <meta name="description" content="Generate professional assignment cover pages instantly. Enter your details, preview in real-time, and download as PDF.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='80' height='90' x='10' y='5' rx='5' fill='%23E86C31'/%3E%3Crect width='60' height='70' x='20' y='15' rx='3' fill='white'/%3E%3Cline x1='30' y1='35' x2='70' y2='35' stroke='%23E86C31' stroke-width='4'/%3E%3Cline x1='30' y1='50' x2='70' y2='50' stroke='%23ddd' stroke-width='3'/%3E%3Cline x1='30' y1='62' x2='70' y2='62' stroke='%23ddd' stroke-width='3'/%3E%3Cline x1='30' y1='74' x2='55' y2='74' stroke='%23ddd' stroke-width='3'/%3E%3C/svg%3E">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="preview.css">
+    
+    <!-- html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h1>Cover<span>Gen</span></h1>
+                </div>
+                <p class="tagline">Professional Assignment Cover Pages in Seconds</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Panel -->
+            <section class="form-panel">
+                <div class="panel-header">
+                    <h2>📝 Enter Details</h2>
+                    <p>Fill in your assignment information below</p>
+                </div>
+
+                <form id="coverForm" class="cover-form">
+                    <!-- Assignment Details Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <span class="section-icon">📋</span>
+                            Assignment Details
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label for="assignmentNumber">Assignment Number</label>
+                            <input type="text" id="assignmentNumber" placeholder="e.g., 01" value="01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="courseTitle">Course Title</label>
+                            <input type="text" id="courseTitle" placeholder="e.g., Introduction to Programming">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="courseCode">Course Code</label>
+                                <input type="text" id="courseCode" placeholder="e.g., CSE 1001">
+                            </div>
+                            <div class="form-group">
+                                <label for="section">Section</label>
+                                <input type="text" id="section" placeholder="e.g., A">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submitted By Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <span class="section-icon">👤</span>
+                            Submitted By
+                        </h3>
+                        
+                        <div id="studentsContainer">
+                            <div class="student-entry" data-index="0">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Student Name <span class="required">*</span></label>
+                                        <input type="text" class="student-name" placeholder="e.g., John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Student ID <span class="required">*</span></label>
+                                        <input type="text" class="student-id" placeholder="e.g., 0123456789" required>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <!-- Submitted To Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <span class="section-icon">👨‍🏫</span>
+                            Submitted To
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label for="instructorName">Instructor Name</label>
+                            <input type="text" id="instructorName" placeholder="e.g., Dr. Jane Smith">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="designation">Designation</label>
+                            <textarea id="designation" rows="2" placeholder="e.g., Associate Professor, Department of Computer Science"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- University Details Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <span class="section-icon">🏛️</span>
+                            University Details
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label for="universityName">University Name</label>
+                            <input type="text" id="universityName" placeholder="e.g., ABC UNIVERSITY">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logoUpload">University Logo</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="logoUpload" accept="image/*" class="file-input">
+                                <div class="file-upload-area" id="uploadArea">
+                                    <div class="upload-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <p>Click or drag to upload logo</p>
+                                    <span class="file-types">PNG, JPG, SVG (max 5MB)</span>
+                                </div>
+                                <div class="logo-preview-container" id="logoPreviewContainer" style="display: none;">
+                                    <img id="logoPreviewThumb" alt="Logo preview">
+                                    <button type="button" id="removeLogo" class="btn-remove-logo">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M18 6L6 18M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="themeColor">Theme Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="themeColor" value="#E86C31">
+                                <input type="text" id="themeColorText" value="#E86C31" placeholder="#E86C31">
+                                <div class="color-presets">
+                                    <button type="button" class="color-preset" data-color="#E86C31" title="Orange (Default)"></button>
+                                    <button type="button" class="color-preset" data-color="#1E40AF" title="Blue"></button>
+                                    <button type="button" class="color-preset" data-color="#047857" title="Green"></button>
+                                    <button type="button" class="color-preset" data-color="#7C3AED" title="Purple"></button>
+                                    <button type="button" class="color-preset" data-color="#DC2626" title="Red"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" id="downloadBtn" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                        <button type="button" id="resetBtn" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                                <path d="M21 3v5h-5"/>
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                                <path d="M8 16H3v5"/>
+                            </svg>
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Panel -->
+            <section class="preview-panel">
+                <div class="panel-header">
+                    <h2>👁️ Live Preview</h2>
+                    <p>Your cover page updates in real-time</p>
+                </div>
+
+                <div class="preview-wrapper">
+                    <div class="preview-container" id="previewContainer">
+                        <!-- Cover Page Preview -->
+                        <div class="cover-page" id="coverPage">
+                            <!-- Header with Logo -->
+                            <div class="cover-header">
+                                <div class="university-logo" id="universityLogo">
+                                    <div class="logo-placeholder">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="university-name" id="universityNameDisplay">
+                                    <span class="line1">UNIVERSITY</span>
+                                    <span class="line2">NAME</span>
+                                </div>
+                            </div>
+
+                            <!-- Assignment Number Banner -->
+                            <div class="assignment-banner">
+                                <span>Assignment number -<span id="assignmentNumberDisplay">01</span></span>
+                            </div>
+
+                            <!-- Horizontal Line -->
+                            <div class="divider"></div>
+
+                            <!-- Course Details -->
+                            <div class="course-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Course Title</span>
+                                    <span class="detail-separator">:</span>
+                                    <span class="detail-value" id="courseTitleDisplay">Course Title</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Course Code</span>
+                                    <span class="detail-separator">:</span>
+                                    <span class="detail-value" id="courseCodeDisplay">Course Code</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Section</span>
+                                    <span class="detail-separator">:</span>
+                                    <span class="detail-value" id="sectionDisplay">Section</span>
+                                </div>
+                            </div>
+
+                            <!-- Watermark -->
+                            <div class="watermark" id="watermark">
+                                <div class="watermark-logo">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Submitted By / Submitted To -->
+                            <div class="submission-section">
+                                <div class="submission-column submitted-by">
+                                    <h4 class="submission-title">Submitted By</h4>
+                                    <div class="submission-content" id="submittedByContent">
+                                        <div class="student-info">
+                                            <div class="info-row">
+                                                <span class="info-label">Name</span>
+                                                <span class="info-separator">:</span>
+                                                <span class="info-value">Student Name</span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-label">ID no</span>
+                                                <span class="info-separator">:</span>
+                                                <span class="info-value">Student ID</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="submission-column submitted-to">
+                                    <h4 class="submission-title">Submitted To</h4>
+                                    <div class="submission-content">
+                                        <div class="instructor-info">
+                                            <div class="info-row">
+                                                <span class="info-label">Name</span>
+                                                <span class="info-separator">:</span>
+                                                <span class="info-value" id="instructorNameDisplay">Instructor Name</span>
+                                            </div>
+                                            <div class="designation-row">
+                                                <span class="info-label">Designation :</span>
+                                                <span class="info-value" id="designationDisplay">Designation</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Made with ❤️ for Students | © 2026 CoverGen</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Generating PDF...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
